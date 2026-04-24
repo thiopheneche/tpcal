@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── 全局样式 ── */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #0b1120;
+  color: #e2e8f0;
+  font-family: 'Inter', system-ui, sans-serif;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── 滚动条美化 ── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #111a2e;
+}
+::-webkit-scrollbar-thumb {
+  background: #243356;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #344a80;
+}
+
+/* ── 自定义工具类 ── */
+@layer components {
+  .card-slot {
+    @apply w-14 h-20 rounded-lg border-2 border-dashed border-poker-border
+           flex flex-col items-center justify-center cursor-pointer
+           transition-all duration-200
+           hover:border-poker-accent hover:shadow-lg hover:shadow-poker-accent/20;
+  }
+
+  .card-slot-filled {
+    @apply w-14 h-20 rounded-lg border-2 border-solid border-poker-border
+           flex flex-col items-center justify-center cursor-pointer
+           bg-white shadow-md
+           transition-all duration-200
+           hover:border-poker-accent hover:shadow-lg hover:shadow-poker-accent/20
+           hover:scale-105;
+  }
+
+  .btn-primary {
+    @apply px-6 py-2.5 rounded-lg font-semibold text-sm
+           bg-gradient-to-r from-poker-accent to-emerald-500
+           text-poker-bg
+           transition-all duration-200
+           hover:shadow-lg hover:shadow-poker-accent/40 hover:scale-105
+           disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:scale-100;
+  }
+
+  .btn-secondary {
+    @apply px-5 py-2 rounded-lg font-medium text-sm
+           border border-poker-border text-gray-300 bg-poker-surface
+           transition-all duration-200
+           hover:border-poker-accent hover:text-poker-accent;
+  }
+
+  .glass-panel {
+    @apply bg-poker-surface/80 backdrop-blur-sm border border-poker-border
+           rounded-xl;
+  }
+}
+
+/* ── 花色颜色 ── */
+.suit-red {
+  color: #ef4444;
+}
+.suit-black {
+  color: #1e293b;
+}
+
+/* ── 进度条动画 ── */
+.progress-bar {
+  background: linear-gradient(90deg, #00d4aa, #10b981, #00d4aa);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* ── 胜率柱状图动画 ── */
+.equity-bar {
+  transition: width 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
